@@ -1,0 +1,1735 @@
+{
+  "$defs": {
+    "AISystemResponse": {
+      "properties": {
+        "autonomy_level": {
+          "enum": [
+            "assistive",
+            "human_reviewed",
+            "semi_autonomous",
+            "autonomous"
+          ],
+          "title": "Autonomy Level",
+          "type": "string"
+        },
+        "business_unit": {
+          "maxLength": 255,
+          "minLength": 2,
+          "title": "Business Unit",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision_domain": {
+          "maxLength": 255,
+          "minLength": 2,
+          "title": "Decision Domain",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "jurisdictions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Jurisdictions",
+          "type": "array"
+        },
+        "last_review_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Review Date"
+        },
+        "next_review_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Review Date"
+        },
+        "org_id": {
+          "format": "uuid",
+          "title": "Org Id",
+          "type": "string"
+        },
+        "owner": {
+          "maxLength": 255,
+          "minLength": 2,
+          "title": "Owner",
+          "type": "string"
+        },
+        "production_status": {
+          "enum": [
+            "design",
+            "pilot",
+            "production",
+            "suspended",
+            "retired"
+          ],
+          "title": "Production Status",
+          "type": "string"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        },
+        "risk_tier": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Risk Tier",
+          "type": "string"
+        },
+        "system_id": {
+          "maxLength": 96,
+          "minLength": 2,
+          "title": "System Id",
+          "type": "string"
+        },
+        "system_type": {
+          "enum": [
+            "model",
+            "agent",
+            "workflow",
+            "vendor_service",
+            "endpoint",
+            "other"
+          ],
+          "title": "System Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "use_case": {
+          "maxLength": 4000,
+          "minLength": 8,
+          "title": "Use Case",
+          "type": "string"
+        },
+        "vendor_flag": {
+          "default": false,
+          "title": "Vendor Flag",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "system_id",
+        "system_type",
+        "owner",
+        "business_unit",
+        "use_case",
+        "decision_domain",
+        "risk_tier",
+        "autonomy_level",
+        "production_status",
+        "id",
+        "org_id",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "AISystemResponse",
+      "type": "object"
+    },
+    "EvidenceExportManifestCounts": {
+      "properties": {
+        "ai_systems": {
+          "minimum": 0,
+          "title": "Ai Systems",
+          "type": "integer"
+        },
+        "due_reviews": {
+          "minimum": 0,
+          "title": "Due Reviews",
+          "type": "integer"
+        },
+        "incidents": {
+          "minimum": 0,
+          "title": "Incidents",
+          "type": "integer"
+        },
+        "overdue_reviews": {
+          "minimum": 0,
+          "title": "Overdue Reviews",
+          "type": "integer"
+        },
+        "vendor_ai_records": {
+          "minimum": 0,
+          "title": "Vendor Ai Records",
+          "type": "integer"
+        },
+        "waivers": {
+          "minimum": 0,
+          "title": "Waivers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ai_systems",
+        "vendor_ai_records",
+        "waivers",
+        "incidents",
+        "due_reviews",
+        "overdue_reviews"
+      ],
+      "title": "EvidenceExportManifestCounts",
+      "type": "object"
+    },
+    "EvidenceExportPdfArtifact": {
+      "properties": {
+        "content_base64": {
+          "title": "Content Base64",
+          "type": "string"
+        },
+        "content_type": {
+          "title": "Content Type",
+          "type": "string"
+        },
+        "filename": {
+          "title": "Filename",
+          "type": "string"
+        },
+        "sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "filename",
+        "content_type",
+        "size_bytes",
+        "sha256",
+        "content_base64"
+      ],
+      "title": "EvidenceExportPdfArtifact",
+      "type": "object"
+    },
+    "EvidenceExportSignedManifest": {
+      "properties": {
+        "digest_algorithm": {
+          "title": "Digest Algorithm",
+          "type": "string"
+        },
+        "export_id": {
+          "format": "uuid",
+          "title": "Export Id",
+          "type": "string"
+        },
+        "export_scope": {
+          "title": "Export Scope",
+          "type": "string"
+        },
+        "framework": {
+          "title": "Framework",
+          "type": "string"
+        },
+        "framework_label": {
+          "title": "Framework Label",
+          "type": "string"
+        },
+        "framework_version": {
+          "title": "Framework Version",
+          "type": "string"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "item_counts": {
+          "$ref": "#/$defs/EvidenceExportManifestCounts"
+        },
+        "model_id": {
+          "format": "uuid",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "org_id": {
+          "format": "uuid",
+          "title": "Org Id",
+          "type": "string"
+        },
+        "packet_filename": {
+          "title": "Packet Filename",
+          "type": "string"
+        },
+        "packet_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Packet Sha256",
+          "type": "string"
+        },
+        "pdf_filename": {
+          "title": "Pdf Filename",
+          "type": "string"
+        },
+        "pdf_sha256": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Pdf Sha256",
+          "type": "string"
+        },
+        "project_id": {
+          "format": "uuid",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        },
+        "schema_version": {
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "signature": {
+          "minLength": 64,
+          "title": "Signature",
+          "type": "string"
+        },
+        "signed_digest": {
+          "maxLength": 64,
+          "minLength": 64,
+          "title": "Signed Digest",
+          "type": "string"
+        },
+        "signing_algorithm": {
+          "title": "Signing Algorithm",
+          "type": "string"
+        },
+        "signing_key_id": {
+          "title": "Signing Key Id",
+          "type": "string"
+        },
+        "signing_public_key": {
+          "title": "Signing Public Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "export_scope",
+        "export_id",
+        "generated_at",
+        "org_id",
+        "project_id",
+        "model_id",
+        "framework",
+        "framework_label",
+        "framework_version",
+        "packet_filename",
+        "pdf_filename",
+        "packet_sha256",
+        "pdf_sha256",
+        "item_counts",
+        "digest_algorithm",
+        "signing_algorithm",
+        "signing_key_id",
+        "signing_public_key",
+        "signed_digest",
+        "signature"
+      ],
+      "title": "EvidenceExportSignedManifest",
+      "type": "object"
+    },
+    "EvidenceExportSourceSnapshot": {
+      "properties": {
+        "ai_systems": {
+          "items": {
+            "$ref": "#/$defs/AISystemResponse"
+          },
+          "title": "Ai Systems",
+          "type": "array"
+        },
+        "board_packet": {
+          "$ref": "#/$defs/GovernanceBoardPacketResponse"
+        },
+        "incidents": {
+          "items": {
+            "$ref": "#/$defs/IncidentResponse"
+          },
+          "title": "Incidents",
+          "type": "array"
+        },
+        "model_id": {
+          "format": "uuid",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "project_id": {
+          "format": "uuid",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "project_name": {
+          "title": "Project Name",
+          "type": "string"
+        },
+        "project_slug": {
+          "title": "Project Slug",
+          "type": "string"
+        },
+        "review_schedule": {
+          "$ref": "#/$defs/ReviewSchedulePreviewResponse"
+        },
+        "vendor_ai_records": {
+          "items": {
+            "$ref": "#/$defs/VendorAIResponse"
+          },
+          "title": "Vendor Ai Records",
+          "type": "array"
+        },
+        "waivers": {
+          "items": {
+            "$ref": "#/$defs/WaiverResponse"
+          },
+          "title": "Waivers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "project_id",
+        "project_name",
+        "project_slug",
+        "model_id",
+        "model_name",
+        "board_packet",
+        "review_schedule"
+      ],
+      "title": "EvidenceExportSourceSnapshot",
+      "type": "object"
+    },
+    "GovernanceBoardPacketResponse": {
+      "properties": {
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "incidents": {
+          "items": {
+            "$ref": "#/$defs/IncidentResponse"
+          },
+          "title": "Incidents",
+          "type": "array"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "summary": {
+          "$ref": "#/$defs/GovernanceBoardPacketSummary"
+        },
+        "waivers": {
+          "items": {
+            "$ref": "#/$defs/WaiverResponse"
+          },
+          "title": "Waivers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at",
+        "summary"
+      ],
+      "title": "GovernanceBoardPacketResponse",
+      "type": "object"
+    },
+    "GovernanceBoardPacketSummary": {
+      "properties": {
+        "active_waivers": {
+          "title": "Active Waivers",
+          "type": "integer"
+        },
+        "expired_waivers": {
+          "title": "Expired Waivers",
+          "type": "integer"
+        },
+        "open_incidents": {
+          "title": "Open Incidents",
+          "type": "integer"
+        },
+        "regulator_notice_incidents": {
+          "title": "Regulator Notice Incidents",
+          "type": "integer"
+        },
+        "revalidation_required_incidents": {
+          "title": "Revalidation Required Incidents",
+          "type": "integer"
+        },
+        "total_incidents": {
+          "title": "Total Incidents",
+          "type": "integer"
+        },
+        "total_waivers": {
+          "title": "Total Waivers",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_waivers",
+        "active_waivers",
+        "expired_waivers",
+        "total_incidents",
+        "open_incidents",
+        "regulator_notice_incidents",
+        "revalidation_required_incidents"
+      ],
+      "title": "GovernanceBoardPacketSummary",
+      "type": "object"
+    },
+    "IncidentResponse": {
+      "properties": {
+        "capa_due_date": {
+          "format": "date",
+          "title": "Capa Due Date",
+          "type": "string"
+        },
+        "closed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Closed At"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "detection_date": {
+          "format": "date",
+          "title": "Detection Date",
+          "type": "string"
+        },
+        "harm_class": {
+          "title": "Harm Class",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "incident_id": {
+          "title": "Incident Id",
+          "type": "string"
+        },
+        "linked_ai_systems": {
+          "items": {
+            "$ref": "#/$defs/LinkedAISystemSummary"
+          },
+          "title": "Linked Ai Systems",
+          "type": "array"
+        },
+        "linked_waiver_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked Waiver Id"
+        },
+        "linked_waiver_request_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked Waiver Request Id"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "org_id": {
+          "format": "uuid",
+          "title": "Org Id",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        },
+        "regulator_notice_due_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Regulator Notice Due Date"
+        },
+        "regulator_notice_flag": {
+          "title": "Regulator Notice Flag",
+          "type": "boolean"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "revalidation_required": {
+          "title": "Revalidation Required",
+          "type": "boolean"
+        },
+        "revalidation_triggered_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revalidation Triggered At"
+        },
+        "root_cause": {
+          "title": "Root Cause",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "investigating",
+            "remediating",
+            "resolved",
+            "closed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "trigger": {
+          "title": "Trigger",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "org_id",
+        "incident_id",
+        "severity",
+        "trigger",
+        "harm_class",
+        "root_cause",
+        "remediation",
+        "owner",
+        "status",
+        "regulator_notice_flag",
+        "detection_date",
+        "capa_due_date",
+        "revalidation_required",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "IncidentResponse",
+      "type": "object"
+    },
+    "LinkedAISystemSummary": {
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "risk_tier": {
+          "title": "Risk Tier",
+          "type": "string"
+        },
+        "system_id": {
+          "title": "System Id",
+          "type": "string"
+        },
+        "vendor_flag": {
+          "title": "Vendor Flag",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "system_id",
+        "risk_tier",
+        "vendor_flag"
+      ],
+      "title": "LinkedAISystemSummary",
+      "type": "object"
+    },
+    "ReviewReminderDeliveryResponse": {
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "delivery_metadata": {
+          "additionalProperties": true,
+          "title": "Delivery Metadata",
+          "type": "object"
+        },
+        "delivery_status": {
+          "enum": [
+            "pending",
+            "sent",
+            "partial",
+            "failed",
+            "skipped"
+          ],
+          "title": "Delivery Status",
+          "type": "string"
+        },
+        "dispatched_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dispatched At"
+        },
+        "email_delivered_count": {
+          "title": "Email Delivered Count",
+          "type": "integer"
+        },
+        "email_recipient_count": {
+          "title": "Email Recipient Count",
+          "type": "integer"
+        },
+        "error_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Message"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "reminder_window_days": {
+          "title": "Reminder Window Days",
+          "type": "integer"
+        },
+        "review_due_date": {
+          "format": "date",
+          "title": "Review Due Date",
+          "type": "string"
+        },
+        "target_identifier": {
+          "title": "Target Identifier",
+          "type": "string"
+        },
+        "target_owner": {
+          "title": "Target Owner",
+          "type": "string"
+        },
+        "target_record_id": {
+          "format": "uuid",
+          "title": "Target Record Id",
+          "type": "string"
+        },
+        "target_type": {
+          "enum": [
+            "ai_system",
+            "vendor_ai"
+          ],
+          "title": "Target Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "webhook_delivery_status": {
+          "enum": [
+            "disabled",
+            "sent",
+            "failed"
+          ],
+          "title": "Webhook Delivery Status",
+          "type": "string"
+        },
+        "webhook_response_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Webhook Response Code"
+        }
+      },
+      "required": [
+        "id",
+        "target_type",
+        "target_record_id",
+        "target_identifier",
+        "target_owner",
+        "review_due_date",
+        "reminder_window_days",
+        "delivery_status",
+        "email_recipient_count",
+        "email_delivered_count",
+        "webhook_delivery_status",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "ReviewReminderDeliveryResponse",
+      "type": "object"
+    },
+    "ReviewScheduleItem": {
+      "properties": {
+        "days_until_due": {
+          "title": "Days Until Due",
+          "type": "integer"
+        },
+        "existing_delivery_dispatched_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Existing Delivery Dispatched At"
+        },
+        "existing_delivery_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Existing Delivery Id"
+        },
+        "existing_delivery_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "pending",
+                "sent",
+                "partial",
+                "failed",
+                "skipped"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Existing Delivery Status"
+        },
+        "identifier": {
+          "title": "Identifier",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "production_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Production Status"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        },
+        "review_due_date": {
+          "format": "date",
+          "title": "Review Due Date",
+          "type": "string"
+        },
+        "review_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Status"
+        },
+        "risk_tier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Risk Tier"
+        },
+        "target_record_id": {
+          "format": "uuid",
+          "title": "Target Record Id",
+          "type": "string"
+        },
+        "target_type": {
+          "enum": [
+            "ai_system",
+            "vendor_ai"
+          ],
+          "title": "Target Type",
+          "type": "string"
+        },
+        "vendor_flag": {
+          "title": "Vendor Flag",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_record_id",
+        "identifier",
+        "owner",
+        "review_due_date",
+        "days_until_due",
+        "vendor_flag"
+      ],
+      "title": "ReviewScheduleItem",
+      "type": "object"
+    },
+    "ReviewSchedulePreviewResponse": {
+      "properties": {
+        "as_of_date": {
+          "format": "date",
+          "title": "As Of Date",
+          "type": "string"
+        },
+        "delivery_channels": {
+          "additionalProperties": true,
+          "title": "Delivery Channels",
+          "type": "object"
+        },
+        "due_items": {
+          "items": {
+            "$ref": "#/$defs/ReviewScheduleItem"
+          },
+          "title": "Due Items",
+          "type": "array"
+        },
+        "generated_at": {
+          "format": "date-time",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "overdue_items": {
+          "items": {
+            "$ref": "#/$defs/ReviewScheduleItem"
+          },
+          "title": "Overdue Items",
+          "type": "array"
+        },
+        "recent_deliveries": {
+          "items": {
+            "$ref": "#/$defs/ReviewReminderDeliveryResponse"
+          },
+          "title": "Recent Deliveries",
+          "type": "array"
+        },
+        "reminder_offsets_days": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Reminder Offsets Days",
+          "type": "array"
+        },
+        "upcoming_items": {
+          "items": {
+            "$ref": "#/$defs/ReviewScheduleItem"
+          },
+          "title": "Upcoming Items",
+          "type": "array"
+        }
+      },
+      "required": [
+        "generated_at",
+        "as_of_date",
+        "reminder_offsets_days",
+        "delivery_channels"
+      ],
+      "title": "ReviewSchedulePreviewResponse",
+      "type": "object"
+    },
+    "VendorAIQuestionnaireResponse": {
+      "properties": {
+        "answer": {
+          "default": "unknown",
+          "enum": [
+            "yes",
+            "partial",
+            "no",
+            "unknown"
+          ],
+          "title": "Answer",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "title": "VendorAIQuestionnaireResponse",
+      "type": "object"
+    },
+    "VendorAIReadinessSummary": {
+      "properties": {
+        "missing_items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Items",
+          "type": "array"
+        },
+        "missing_question_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Question Ids",
+          "type": "array"
+        },
+        "questionnaire_answered_count": {
+          "default": 0,
+          "title": "Questionnaire Answered Count",
+          "type": "integer"
+        },
+        "questionnaire_total_count": {
+          "default": 0,
+          "title": "Questionnaire Total Count",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "incomplete"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "VendorAIReadinessSummary",
+      "type": "object"
+    },
+    "VendorAIResponse": {
+      "properties": {
+        "ai_system_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai System Id"
+        },
+        "ai_system_identifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai System Identifier"
+        },
+        "approved_uses": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Approved Uses",
+          "type": "array"
+        },
+        "audit_rights": {
+          "default": false,
+          "title": "Audit Rights",
+          "type": "boolean"
+        },
+        "contract_owner": {
+          "maxLength": 255,
+          "minLength": 2,
+          "title": "Contract Owner",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "data_flow": {
+          "maxLength": 4000,
+          "minLength": 12,
+          "title": "Data Flow",
+          "type": "string"
+        },
+        "docs_received": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Docs Received",
+          "type": "array"
+        },
+        "hosting_model": {
+          "enum": [
+            "vendor_saas",
+            "vendor_managed_vpc",
+            "customer_hosted",
+            "on_prem"
+          ],
+          "title": "Hosting Model",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "last_review_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Review Date"
+        },
+        "next_review_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Review Date"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 4000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "org_id": {
+          "format": "uuid",
+          "title": "Org Id",
+          "type": "string"
+        },
+        "product_name": {
+          "maxLength": 255,
+          "minLength": 2,
+          "title": "Product Name",
+          "type": "string"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        },
+        "questionnaire_responses": {
+          "additionalProperties": {
+            "$ref": "#/$defs/VendorAIQuestionnaireResponse"
+          },
+          "title": "Questionnaire Responses",
+          "type": "object"
+        },
+        "readiness": {
+          "$ref": "#/$defs/VendorAIReadinessSummary"
+        },
+        "restrictions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 50,
+          "title": "Restrictions",
+          "type": "array"
+        },
+        "review_status": {
+          "default": "draft",
+          "enum": [
+            "draft",
+            "in_review",
+            "approved",
+            "restricted",
+            "rejected",
+            "retired"
+          ],
+          "title": "Review Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "vendor_name": {
+          "maxLength": 255,
+          "minLength": 2,
+          "title": "Vendor Name",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "maxLength": 128,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version"
+        }
+      },
+      "required": [
+        "vendor_name",
+        "product_name",
+        "hosting_model",
+        "data_flow",
+        "contract_owner",
+        "id",
+        "org_id",
+        "created_at",
+        "updated_at",
+        "readiness"
+      ],
+      "title": "VendorAIResponse",
+      "type": "object"
+    },
+    "WaiverResponse": {
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "expiry_date": {
+          "format": "date",
+          "title": "Expiry Date",
+          "type": "string"
+        },
+        "id": {
+          "format": "uuid",
+          "title": "Id",
+          "type": "string"
+        },
+        "linked_ai_systems": {
+          "items": {
+            "$ref": "#/$defs/LinkedAISystemSummary"
+          },
+          "title": "Linked Ai Systems",
+          "type": "array"
+        },
+        "mitigants": {
+          "title": "Mitigants",
+          "type": "string"
+        },
+        "org_id": {
+          "format": "uuid",
+          "title": "Org Id",
+          "type": "string"
+        },
+        "owner": {
+          "title": "Owner",
+          "type": "string"
+        },
+        "policy_bundle": {
+          "title": "Policy Bundle",
+          "type": "string"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "format": "uuid",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Id"
+        },
+        "project_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Name"
+        },
+        "project_slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Slug"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "renewal_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Renewal Notes"
+        },
+        "renewal_required": {
+          "title": "Renewal Required",
+          "type": "boolean"
+        },
+        "request_id": {
+          "title": "Request Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "submitted",
+            "approved",
+            "rejected",
+            "expired"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "org_id",
+        "request_id",
+        "policy_bundle",
+        "rationale",
+        "mitigants",
+        "owner",
+        "status",
+        "expiry_date",
+        "renewal_required",
+        "created_at",
+        "updated_at"
+      ],
+      "title": "WaiverResponse",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "export_id": {
+      "format": "uuid",
+      "title": "Export Id",
+      "type": "string"
+    },
+    "framework": {
+      "title": "Framework",
+      "type": "string"
+    },
+    "framework_label": {
+      "title": "Framework Label",
+      "type": "string"
+    },
+    "framework_version": {
+      "title": "Framework Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "packet": {
+      "additionalProperties": true,
+      "title": "Packet",
+      "type": "object"
+    },
+    "pdf": {
+      "$ref": "#/$defs/EvidenceExportPdfArtifact"
+    },
+    "signed_manifest": {
+      "$ref": "#/$defs/EvidenceExportSignedManifest"
+    },
+    "source_evidence": {
+      "$ref": "#/$defs/EvidenceExportSourceSnapshot"
+    }
+  },
+  "required": [
+    "export_id",
+    "generated_at",
+    "framework",
+    "framework_label",
+    "framework_version",
+    "packet",
+    "pdf",
+    "signed_manifest",
+    "source_evidence"
+  ],
+  "title": "EvidenceExportResponse",
+  "type": "object"
+}
