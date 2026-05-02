@@ -1,0 +1,52 @@
+name: axiom-submission-packets
+
+on:
+  push:
+    paths:
+      - 'submissions/**'
+      - 'spec/**'
+      - 'docs/nist-ai-rmf-crosswalk.md'
+      - 'templates/iso_42001_attestation_pack.json'
+      - 'paper/**'
+      - '.github/workflows/axiom-submission-packets.yml'
+  pull_request:
+    paths:
+      - 'submissions/**'
+      - 'spec/**'
+      - 'docs/nist-ai-rmf-crosswalk.md'
+      - 'templates/iso_42001_attestation_pack.json'
+      - 'paper/**'
+      - '.github/workflows/axiom-submission-packets.yml'
+
+jobs:
+  build-submission-packets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify builder
+        run: python -m py_compile submissions/build_submission_packages.py submissions/tests/test_build_submission_packages.py
+
+      - name: Run submission packet tests
+        run: python -m pytest submissions/tests/test_build_submission_packages.py -q
+
+      - name: Build submission-prep bundles
+        working-directory: submissions
+        run: python build_submission_packages.py --clean --output-dir ./dist
+
+      - name: Upload submission packet artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-regulator-submission-packets
+          path: |
+            submissions/dist/naic-working-group-packet.zip
+            submissions/dist/basel-occ-working-group-packet.zip
+            submissions/dist/naic_submission_manifest.json
+            submissions/dist/basel_occ_submission_manifest.json
+          if-no-files-found: error

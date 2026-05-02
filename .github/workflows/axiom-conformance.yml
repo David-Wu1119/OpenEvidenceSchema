@@ -1,0 +1,54 @@
+name: Axiom Conformance
+
+on:
+  push:
+    paths:
+      - '**'
+      - '.github/workflows/axiom-conformance.yml'
+  pull_request:
+    paths:
+      - '**'
+      - '.github/workflows/axiom-conformance.yml'
+  workflow_dispatch:
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Axiom SDK test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ./python[dev]
+
+      - name: Run AEF conformance suite
+        env:
+          PYTHONPATH: ${{ github.workspace }}/python/src
+        run: |
+          pytest -q \
+            python/tests/test_canonical.py \
+            python/tests/test_record_roundtrip.py \
+            python/tests/test_verify.py \
+            python/tests/test_conformance_suite.py
+
+      - name: Generate conformance badge
+        run: |
+          python conformance/generate_badge.py \
+            --message passing \
+            --status passing \
+            --output docs/assets/aef-conformance.svg
+
+      - name: Upload conformance badge
+        uses: actions/upload-artifact@v4
+        with:
+          name: aef-conformance-badge
+          path: docs/assets/aef-conformance.svg

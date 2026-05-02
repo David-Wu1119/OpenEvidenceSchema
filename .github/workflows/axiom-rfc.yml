@@ -1,0 +1,26 @@
+name: Axiom RFC Validation
+
+on:
+  push:
+    paths:
+      - 'rfcs/**'
+      - '.github/workflows/axiom-rfc.yml'
+  pull_request:
+    paths:
+      - 'rfcs/**'
+      - '.github/workflows/axiom-rfc.yml'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate RFC documents
+        run: python rfcs/validate_rfc.py

@@ -1,3 +1,9 @@
-__pycache__/
-*.pyc
 .DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+dist/
+docs/site/
+.env
+.env.*

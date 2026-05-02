@@ -1,0 +1,65 @@
+name: Axiom Multilanguage SDKs
+
+on:
+  push:
+    paths:
+      - 'javascript/**'
+      - 'typescript/**'
+      - 'go/**'
+      - 'rust/**'
+      - '.github/workflows/axiom-multilang.yml'
+  pull_request:
+    paths:
+      - 'javascript/**'
+      - 'typescript/**'
+      - 'go/**'
+      - 'rust/**'
+      - '.github/workflows/axiom-multilang.yml'
+  workflow_dispatch:
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: javascript
+        run: npm install --no-audit --no-fund
+      - working-directory: javascript
+        run: npm test
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - working-directory: typescript
+        run: npm ci --no-audit --no-fund
+      - working-directory: typescript
+        run: npm run typecheck
+      - working-directory: typescript
+        run: npx tsc
+      - working-directory: typescript
+        run: npm test
+
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+      - working-directory: go
+        run: go test ./...
+
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - working-directory: rust
+        run: cargo test

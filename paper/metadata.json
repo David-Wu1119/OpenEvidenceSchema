@@ -1,0 +1,28 @@
+{
+  "title": "Hash-chained AI Evidence: A Verifiable Ledger Format for Governed AI Systems",
+  "slug": "hash-chained-ai-evidence",
+  "authors": [
+    {
+      "name": "Axiom Engineering",
+      "affiliation": "Axiom / CloudTune"
+    }
+  ],
+  "abstract": "Governed AI systems fail audit readiness when evidence is fragmented across model registries, ticket systems, PDFs, and ephemeral vendor logs. This paper introduces hash-chained AI evidence as an operational format for preserving the lifecycle of governed AI decisions, releases, reviews, and exceptions in a verifier-friendly ledger. The contribution is pragmatic rather than theoretical: a canonical JSON record body, deterministic hashing rules, previous-hash linkage, optional signatures, and public verification tooling.",
+  "keywords": [
+    "AI governance",
+    "evidence ledger",
+    "hash chain",
+    "conformance",
+    "federated anchoring"
+  ],
+  "artifact_links": {
+    "spec": "../spec/AEF-v1.0.md",
+    "schema": "../spec/aef-record.schema.json",
+    "conformance": "../conformance/README.md",
+    "federated_anchor": "../docs/federated-anchor.md",
+    "nist_crosswalk": "../docs/nist-ai-rmf-crosswalk.md",
+    "iso_42001_attestation": "../docs/iso-42001-attestation.md"
+  },
+  "status": "submission_package",
+  "generated_by": "paper/build_paper_package.py"
+}

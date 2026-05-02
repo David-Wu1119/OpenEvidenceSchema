@@ -1,0 +1,14 @@
+{
+  "target": "Basel/OCC working groups",
+  "slug": "basel-occ-working-group-packet",
+  "status": "submission_prep",
+  "title": "AEF submission prep for banking regulator review",
+  "audience": ["bank regulators", "MRM teams", "audit and risk leads"],
+  "primary_artifacts": [
+    "../spec/AEF-v1.0.md",
+    "../spec/aef-record.schema.json",
+    "../docs/nist-ai-rmf-crosswalk.md",
+    "../templates/iso_42001_attestation_pack.json",
+    "../paper/manuscript.md"
+  ]
+}

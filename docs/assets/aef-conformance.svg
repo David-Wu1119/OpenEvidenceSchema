@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="225" height="20" role="img" aria-label="AEF conformance: passing">
+  <linearGradient id="smooth" x2="0" y2="100%">
+    <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+    <stop offset=".1" stop-color="#aaa" stop-opacity=".1"/>
+    <stop offset=".9" stop-opacity=".3"/>
+    <stop offset="1" stop-opacity=".5"/>
+  </linearGradient>
+  <mask id="round"><rect width="225" height="20" rx="3" fill="#fff"/></mask>
+  <g mask="url(#round)">
+    <rect width="129" height="20" fill="#555"/>
+    <rect x="129" width="96" height="20" fill="#1f8b4c"/>
+    <rect width="225" height="20" fill="url(#smooth)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="11">
+    <text x="64.5" y="15" fill="#010101" fill-opacity=".3">AEF conformance</text>
+    <text x="64.5" y="14">AEF conformance</text>
+    <text x="177.0" y="15" fill="#010101" fill-opacity=".3">passing</text>
+    <text x="177.0" y="14">passing</text>
+  </g>
+</svg>

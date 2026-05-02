@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Hash-chained AI Evidence: A Verifiable Ledger Format for Governed AI Systems"
+message: "If you use the Axiom paper package, cite the manuscript package and the AEF specification."
+type: article
+authors:
+  - name: "Axiom Engineering"
+    affiliation: "Axiom / CloudTune"
+abstract: >-
+  Governed AI systems fail audit readiness when evidence is fragmented across model registries,
+  ticket systems, PDFs, and ephemeral vendor logs. This package contains the current manuscript,
+  metadata, references, and reproducible submission bundle for hash-chained AI evidence.
+keywords:
+  - AI governance
+  - evidence ledger
+  - hash chain
+  - conformance
+  - federated anchoring
+license: Apache-2.0
+repository-code: "https://github.com/David-Wu1119/OpenEvidenceSchema"
+url: "https://github.com/David-Wu1119/OpenEvidenceSchema/tree/main/paper"

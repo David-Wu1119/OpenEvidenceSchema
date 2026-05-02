@@ -1,0 +1,53 @@
+name: Axiom Attest
+description: Append an AEF record to an Axiom-conformant ledger
+inputs:
+  endpoint:
+    required: true
+    description: Axiom ledger HTTPS endpoint
+  api-token:
+    required: true
+    description: Bearer token (store as a GitHub secret)
+  kind:
+    required: true
+    description: AEF record kind, for example model.deployed
+  subject-id:
+    required: true
+  subject-type:
+    required: true
+  payload-file:
+    required: true
+    description: Path to a JSON file containing the AEF payload object
+  signing-key:
+    required: false
+    description: PEM private key material or a file path to a PEM private key
+  signing-algorithm:
+    required: false
+    default: Ed25519
+outputs:
+  record-id:
+    description: UUID of the appended record
+    value: ${{ steps.attest.outputs.record-id }}
+  record-hash:
+    description: SHA-256 hex of the appended record
+    value: ${{ steps.attest.outputs.record-hash }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - id: attest
+      shell: bash
+      env:
+        INPUT_ENDPOINT: ${{ inputs.endpoint }}
+        INPUT_API_TOKEN: ${{ inputs.api-token }}
+        INPUT_KIND: ${{ inputs.kind }}
+        INPUT_SUBJECT_ID: ${{ inputs.subject-id }}
+        INPUT_SUBJECT_TYPE: ${{ inputs.subject-type }}
+        INPUT_PAYLOAD_FILE: ${{ inputs.payload-file }}
+        INPUT_SIGNING_KEY: ${{ inputs.signing-key }}
+        INPUT_SIGNING_ALGORITHM: ${{ inputs.signing-algorithm }}
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install "${{ github.action_path }}/../python"
+        python "${{ github.action_path }}/entrypoint.py"

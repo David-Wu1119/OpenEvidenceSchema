@@ -1,0 +1,14 @@
+{
+  "target": "NAIC working group",
+  "slug": "naic-working-group-packet",
+  "status": "submission_prep",
+  "title": "AEF submission prep for insurance regulator review",
+  "audience": ["insurance regulators", "examiner teams", "carrier governance leads"],
+  "primary_artifacts": [
+    "../spec/AEF-v1.0.md",
+    "../spec/aef-record.schema.json",
+    "../docs/nist-ai-rmf-crosswalk.md",
+    "../templates/iso_42001_attestation_pack.json",
+    "../paper/manuscript.md"
+  ]
+}

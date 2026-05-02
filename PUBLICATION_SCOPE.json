@@ -1,0 +1,33 @@
+{
+  "package_name": "OpenEvidenceSchema / Axiom Evidence Format",
+  "source_root": ".",
+  "license": "Apache-2.0",
+  "include_paths": [
+    "LICENSE",
+    "README.md",
+    "VERIFIER_SCOPE.md",
+    "spec/",
+    "docs/",
+    "python/",
+    "javascript/",
+    "typescript/",
+    "go/",
+    "rust/",
+    "github-action/",
+    "conformance/",
+    "examples/insurance_evidence_pack/"
+  ],
+  "excluded_path_patterns": [
+    "**/.DS_Store",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "paper/dist/**",
+    "submissions/dist/**",
+    "**/.env",
+    "**/.env.*",
+    "**/node_modules/**",
+    "**/.pytest_cache/**"
+  ],
+  "external_public_remote_url": "https://github.com/David-Wu1119/OpenEvidenceSchema",
+  "boundary": "This scope defines the public OpenEvidenceSchema repository mirror set. Legal approval, trademarks, tags, and standards-body acceptance remain separate human-controlled steps."
+}

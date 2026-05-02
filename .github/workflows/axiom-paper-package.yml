@@ -1,0 +1,49 @@
+name: axiom-paper-package
+
+on:
+  push:
+    paths:
+      - 'paper/**'
+      - 'spec/**'
+      - 'conformance/**'
+      - 'docs/federated-anchor.md'
+      - '.github/workflows/axiom-paper-package.yml'
+  pull_request:
+    paths:
+      - 'paper/**'
+      - 'spec/**'
+      - 'conformance/**'
+      - 'docs/federated-anchor.md'
+      - '.github/workflows/axiom-paper-package.yml'
+
+jobs:
+  build-paper-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify paper builder
+        run: python -m py_compile paper/build_paper_package.py paper/tests/test_build_paper_package.py
+
+      - name: Run paper tests
+        run: python -m pytest paper/tests/test_build_paper_package.py -q
+
+      - name: Build submission package
+        working-directory: paper
+        run: python build_paper_package.py --clean --output-dir ./dist
+
+      - name: Upload paper package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hash-chained-ai-evidence-paper
+          path: |
+            paper/dist/hash-chained-ai-evidence-paper.zip
+            paper/dist/submission_manifest.json
+            paper/dist/abstract.txt
+          if-no-files-found: error

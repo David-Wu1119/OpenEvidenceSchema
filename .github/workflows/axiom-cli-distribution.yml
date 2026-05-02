@@ -1,0 +1,67 @@
+name: axiom-cli-distribution
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'axiom-sdk-v*'
+
+jobs:
+  build-cli-distribution:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build CLI release artifact
+        run: |
+          python -m pip install --upgrade pip
+          python distribution/build_cli_release.py --output-dir dist
+
+      - name: Render Homebrew, Scoop, and apt artifacts
+        run: |
+          python distribution/render_cli_manifests.py \
+            --artifact-dir dist \
+            --output-dir dist/manifests \
+            --repo-owner "${{ github.repository_owner }}" \
+            --repo-name "${{ github.event.repository.name }}" \
+            --tag-name "${{ github.ref_name }}"
+
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: axiom-cli-distribution
+          path: |
+            dist/axiom-cli-*/lib/**
+            dist/axiom-cli-*/axiom
+            dist/axiom-cli-*/axiom.cmd
+            dist/axiom-cli-*.zip
+            dist/axiom-cli_*_all.deb
+            dist/checksums.txt
+            dist/manifests/Formula/axiom.rb
+            dist/manifests/bucket/axiom.json
+            dist/manifests/apt/pool/main/a/axiom-cli/*.deb
+            dist/manifests/apt/dists/stable/main/binary-all/Packages
+            dist/manifests/apt/dists/stable/main/binary-all/Packages.gz
+            dist/manifests/apt/dists/stable/Release
+
+      - name: Publish GitHub release assets
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/axiom-cli-*.zip
+            dist/axiom-cli_*_all.deb
+            dist/checksums.txt
+            dist/manifests/Formula/axiom.rb
+            dist/manifests/bucket/axiom.json
+            dist/manifests/apt/dists/stable/main/binary-all/Packages
+            dist/manifests/apt/dists/stable/main/binary-all/Packages.gz
+            dist/manifests/apt/dists/stable/Release

@@ -1,0 +1,22 @@
+site_name: Axiom for Developers
+site_description: Reference docs for the Axiom Evidence Format and SDK ecosystem
+site_url: https://docs.cryptoaxiom.net
+repo_url: https://github.com/David-Wu1119/OpenEvidenceSchema
+docs_dir: .
+site_dir: site
+nav:
+  - Home: index.md
+  - Spec: spec.md
+  - Quickstart: quickstart.md
+  - Federated anchor: federated-anchor.md
+  - Paper package: hash-chained-ai-evidence-paper.md
+  - Regulator submission packets: regulator-submission-packets.md
+  - Playground: playground.md
+  - Conformance: conformance.md
+  - NIST AI RMF crosswalk: nist-ai-rmf-crosswalk.md
+  - ISO 42001 attestation: iso-42001-attestation.md
+theme:
+  name: material
+markdown_extensions:
+  - admonition
+  - tables

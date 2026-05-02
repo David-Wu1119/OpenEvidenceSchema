@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axiom.dev/schemas/aef-record-v1.0.json",
+  "title": "Axiom Evidence Format Record",
+  "description": "Single record in an AEF v1.0 hash-chained ledger. See AEF-v1.0.md.",
+  "type": "object",
+  "required": [
+    "aef_version",
+    "record_id",
+    "kind",
+    "subject_id",
+    "subject_type",
+    "payload",
+    "created_at",
+    "previous_hash",
+    "hash"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "aef_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique record identifier (UUIDv4)."
+    },
+    "kind": {
+      "description": "Record type. Reserved kinds are listed in AEF-v1.0.md §2. Custom kinds MUST be prefixed 'x-{org}.{name}'.",
+      "oneOf": [
+        {
+          "enum": [
+            "model.proposed",
+            "model.validated",
+            "model.approved",
+            "model.deployed",
+            "model.retired",
+            "run.created",
+            "run.completed",
+            "evidence.pack_exported",
+            "evidence.pack_imported",
+            "incident.opened",
+            "incident.closed",
+            "vendor.intake",
+            "waiver.granted",
+            "governance.approval",
+            "agent.action",
+            "policy.enforced"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^x-[a-z0-9-]+\\.[a-z][a-z0-9_]*$"
+        }
+      ]
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "subject_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "payload": {
+      "type": "object",
+      "description": "Kind-specific structured data. Nested objects MUST be canonicalizable (sorted keys)."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC3339 UTC timestamp. Implementations SHOULD use 'Z' suffix."
+    },
+    "previous_hash": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      ],
+      "description": "SHA-256 hex of the prior record, or null for genesis."
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 hex of the canonical body. See AEF-v1.0.md §3."
+    },
+    "signature": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "contentEncoding": "base64" }
+      ],
+      "description": "Optional detached signature over the hash field."
+    },
+    "signature_algorithm": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "enum": ["Ed25519", "RS256", "ES256"] }
+      ]
+    },
+    "ledger_id": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "maxLength": 255 }
+      ],
+      "description": "Optional logical ledger identifier for multi-tenant deployments."
+    }
+  }
+}

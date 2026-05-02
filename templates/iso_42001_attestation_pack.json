@@ -1,0 +1,36 @@
+{
+  "pack_version": "1.0",
+  "standard": "ISO/IEC 42001",
+  "organization": {
+    "name": "Example Org",
+    "scope": "AI management system boundary"
+  },
+  "assessment_window": {
+    "start": "2026-01-01T00:00:00+00:00",
+    "end": "2026-12-31T23:59:59+00:00"
+  },
+  "control_families": [
+    {
+      "control_family": "governance_and_accountability",
+      "summary": "Approvals and accountability chain",
+      "aef_records": [
+        {
+          "record_id": "00000000-0000-4000-8000-000000000001",
+          "kind": "governance.approval",
+          "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    {
+      "control_family": "lifecycle_measurement",
+      "summary": "Runs and evaluation outputs",
+      "aef_records": [
+        {
+          "record_id": "00000000-0000-4000-8000-000000000002",
+          "kind": "run.completed",
+          "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  ]
+}
