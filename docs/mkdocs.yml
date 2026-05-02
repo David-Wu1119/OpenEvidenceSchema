@@ -3,7 +3,7 @@ site_description: Reference docs for the Axiom Evidence Format and SDK ecosystem
 site_url: https://docs.cryptoaxiom.net
 repo_url: https://github.com/David-Wu1119/OpenEvidenceSchema
 docs_dir: .
-site_dir: site
+site_dir: ../site
 nav:
   - Home: index.md
   - Spec: spec.md

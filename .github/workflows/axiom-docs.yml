@@ -48,12 +48,12 @@ jobs:
             --status passing \
             --output docs/assets/aef-conformance.svg
           echo "docs.cryptoaxiom.net" > docs/CNAME
-          mkdocs build -f docs/mkdocs.yml --site-dir docs/site
+          mkdocs build -f docs/mkdocs.yml
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/site
+          path: site
 
   deploy:
     environment:
