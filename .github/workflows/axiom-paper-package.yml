@@ -31,6 +31,9 @@ jobs:
       - name: Verify paper builder
         run: python -m py_compile paper/build_paper_package.py paper/tests/test_build_paper_package.py
 
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pytest
+
       - name: Run paper tests
         run: python -m pytest paper/tests/test_build_paper_package.py -q
 

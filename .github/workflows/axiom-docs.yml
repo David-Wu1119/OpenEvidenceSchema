@@ -38,6 +38,8 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Build docs site
         run: |
@@ -45,6 +47,7 @@ jobs:
             --message passing \
             --status passing \
             --output docs/assets/aef-conformance.svg
+          echo "docs.cryptoaxiom.net" > docs/CNAME
           mkdocs build -f docs/mkdocs.yml --site-dir docs/site
 
       - name: Upload Pages artifact
